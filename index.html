@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)">
+  <title>Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <h1 id="title"></h1>
+    <p id="meta" class="meta" aria-live="polite"></p>
+  </header>
+
+  <main>
+    <div id="grid" class="grid" aria-busy="true"></div>
+    <p id="empty" class="empty" hidden>No photos to show yet.</p>
+    <noscript><p class="empty">This gallery needs JavaScript to run.</p></noscript>
+  </main>
+
+  <nav id="pager" class="pager" aria-label="Gallery pages" hidden></nav>
+
+  <!-- Full-screen viewer -->
+  <div id="lightbox" class="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <div class="lb-stage" id="lbStage">
+      <div class="lb-spinner" id="lbSpinner" aria-hidden="true"></div>
+      <img id="lbImg" class="lb-img" alt="" decoding="async" draggable="false">
+      <p id="lbError" class="lb-error" hidden>This photo could not be loaded.</p>
+    </div>
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <p class="lb-count" id="lbCount" aria-live="polite"></p>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
